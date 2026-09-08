@@ -1,0 +1,36 @@
+name: shopware
+
+services:
+  shopware:
+    # Dockware ships a fully installed Shopware 6 (app + MySQL + Adminer + Mailpit).
+    # Pin a concrete version for reproducibility, e.g. dockware/dev:6.6.10.3
+    image: dockware/dev:${SHOPWARE_TAG}
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT}:80"          # storefront + admin
+      - "${ADMINER_PORT}:8888"     # Adminer
+      - "${MAIL_PORT}:9999"        # Mailpit web UI
+      - "${DB_PORT}:3306"          # MySQL
+      - "${SSH_PORT}:22"           # ssh (user: dockware / pass: dockware)
+    environment:
+      PHP_VERSION: ${PHP_VERSION}
+      XDEBUG_ENABLED: ${XDEBUG_ENABLED}
+      XDEBUG_REMOTE_HOST: host.docker.internal
+      NODE_VERSION: ${NODE_VERSION}
+      # Rewrites the shop URL in the DB on boot so links/admin work on your port
+      SW_HOST: localhost:${HTTP_PORT}
+    volumes:
+      - shop-data:/var/www/html
+      - db-data:/var/lib/mysql
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost/admin"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 90s
+
+volumes:
+  shop-data:
+  db-data:
