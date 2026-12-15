@@ -1,5 +1,7 @@
 # Shopware 6 (Dockware)
 
+Versions: Shopware 6.7.17.0 (`dockware/shopware`), PHP 8.5, Node 24
+
 Shopware has no turnkey official image — the upstream images expect an existing
 Shopware project. [Dockware](https://dockware.io) is the community-standard dev
 image with Shopware already installed, so this stack is a single `up`.
@@ -9,8 +11,8 @@ image with Shopware already installed, so this stack is a single `up`.
 
 - Storefront: http://localhost:8085
 - Admin: http://localhost:8085/admin — `admin` / `shopware`
-- Adminer: http://localhost:8185 (server `localhost`, user `root`, pass `root`)
-- Mailpit: http://localhost:8285
+- Adminer: http://localhost:8085/adminer (server `localhost`, user `root`, pass `root`)
+- Mailcatcher: http://localhost:8285
 - MySQL: `localhost:33065` (`root` / `root`)
 - SSH: `ssh dockware@localhost -p 2285` (pass `dockware`)
 
